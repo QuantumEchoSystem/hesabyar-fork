@@ -43,8 +43,8 @@ jobs:
 
           apk = next(Path("app/build/outputs/apk/debug").glob("*.apk"))
           expected = {
-              "assets/tinyasr/fa.tzf.gz",
-              "assets/tinyasr/silero_vad.onnx.gz",
+              "assets/tinyasr/fa.tzf",
+              "assets/tinyasr/silero_vad.onnx",
           }
           with ZipFile(apk) as archive:
               names = set(archive.namelist())
