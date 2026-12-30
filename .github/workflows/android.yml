@@ -47,8 +47,13 @@ jobs:
               "assets/tinyasr/silero_vad.onnx.gz",
           }
           with ZipFile(apk) as archive:
-              missing = expected - set(archive.namelist())
+              names = set(archive.namelist())
+              missing = expected - names
           if missing:
+              tinyasr_entries = sorted(
+                  name for name in names if "tinyasr" in name.lower() or "fa.tzf" in name.lower()
+              )
+              print(f"TinyASR-related APK entries: {tinyasr_entries}")
               raise SystemExit(f"APK is missing TinyASR assets: {sorted(missing)}")
           print(f"Verified TinyASR assets in {apk}")
           PY
